@@ -1,0 +1,17 @@
+#+TITLE: cl-redis-kit
+#+DESCRIPTION: A binary-safe Common Lisp Redis client
+#+SITE_URL: https://nerima-lisp.github.io/cl-redis-kit/
+#+REPO_URL: https://github.com/nerima-lisp/cl-redis-kit
+
+- [[file:src/index.org][Home]]
+- [[file:src/getting-started.org][Getting started]]
+- Guide
+  - [[file:src/guide/core-concepts.org][Core concepts]]
+  - [[file:src/guide/recipes.org][Recipes]]
+- Reference
+  - [[file:src/reference/api.org][API]]
+  - [[file:src/reference/architecture.org][Architecture]]
+  - [[file:src/reference/conditions.org][Conditions]]
+  - [[file:src/reference/compatibility.org][Compatibility]]
+- Project
+  - [[file:src/project/development.org][Development]]

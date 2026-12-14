@@ -1,0 +1,15 @@
+#+TITLE: cl-redis-kit
+=cl-redis-kit= is a binary-safe Common Lisp Redis client. It supports RESP2 and RESP3, typed replies, explicit connection lifecycle, pipelines, push replies, bounded pools, and optional TLS and resilience integrations.
+
+* Start here
+- [[file:getting-started.org][Getting started]] loads the system and opens a connection.
+- [[file:guide/core-concepts.org][Core concepts]] explains replies, lifecycle, retries, pools, and observability.
+- [[file:guide/recipes.org][Recipes]] collects common execution patterns.
+
+* Reference
+- [[file:reference/api.org][API]] lists ASDF systems and exported entry points.
+- [[file:reference/architecture.org][Architecture]] describes the source-layer boundaries.
+- [[file:reference/conditions.org][Conditions]] describes the exported condition hierarchy.
+- [[file:reference/compatibility.org][Compatibility]] records the 2.x behavior boundary.
+
+For local checks and documentation builds, see [[file:project/development.org][Development]].

@@ -5,7 +5,13 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.5.0";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.orgsite.follows = "orgsite";
+    };
+
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -60,6 +66,7 @@
       self,
       nixpkgs,
       cl-nix-forge,
+      orgsite,
       treefmt-nix,
       paredit-cli,
       cl-codec-kit,
@@ -86,7 +93,7 @@
       root = ./.;
       docs = {
         root = ./docs;
-        mkdocsYmlName = "mkdocs.yml";
+        orgsite = orgsite;
       };
 
       meta = {
@@ -218,7 +225,6 @@
 
       devShellPackages = ctx: [
         paredit-cli.packages.${ctx.system}.default
-        ctx.pkgs.python3Packages.mkdocs-material
       ];
 
       extraOutputs =

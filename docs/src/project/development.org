@@ -1,0 +1,47 @@
+#+TITLE: Development
+* Reproducible commands
+From the project root:
+
+#+begin_src sh
+nix develop
+nix run .#test
+nix flake check
+nix build .#coverage
+nix build .#tls
+nix build .#resilience
+nix build .#docs
+nix fmt
+#+end_src
+
+=nix flake check= evaluates the formatter, test, lint, TLS, resilience, and documentation checks exposed by the flake. =nix run .#test= runs the core test application. The coverage, optional integration packages, and documentation site are separate outputs.
+
+* Coverage policy
+=nix build .#coverage= runs the non-empty core test plan and reports expression and branch coverage. The coverage gate also instruments declaration and compiler-generated forms; inspect uncovered executable paths before changing the test plan or coverage configuration. Do not hide gaps with file-wide exclusions or disabled instrumentation.
+
+* Direct test execution
+Inside the development shell, the test runner can be invoked directly:
+
+#+begin_src sh
+sbcl --non-interactive \
+  --load run-tests.lisp
+#+end_src
+
+The test plan uses the project's test packages and includes the optional resilience integration when its dependencies are available. Keep the selected test set non-empty when changing the runner or plan.
+
+* Optional resilience integration
+The =cl-redis-kit/resilience= system adds the =cl-resilience-kit= integration without making it a dependency of the core system. Build the dedicated integration output with:
+
+#+begin_src sh
+nix build .#resilience
+#+end_src
+
+Use the resilience output when changing retry-policy integration or its optional dependencies.
+
+* Documentation build
+Build the documentation site from the repository root:
+
+#+begin_src sh
+nix build .#docs
+#+end_src
+
+The configuration is =docs/orgsite.org= and the pages are under =docs/src=. A successful build produces the site in =result/=, including =index.html= and =llms.txt=.
