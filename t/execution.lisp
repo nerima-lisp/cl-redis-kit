@@ -113,3 +113,25 @@
   (it "rejects non-connections at the push queue boundary"
     (signals redis-kit:redis-client-error
       (redis-kit:drain-pushes nil)))
+(describe "command journal"
+          (it "records the type of a scalar result"
+              (let ((record nil))
+                (with-mocked-functions
+                 (((symbol-function (quote cl-weave:record-journal-frame))
+                   (lambda (&rest arguments) (setf record arguments))))
+                 (redis-kit::%journal-command-result "TEST" 42))
+                (expect (first record) :to-be :redis-result)
+                (expect (getf (rest record) :form) :to-equal "TEST")
+                (expect (getf (getf (rest record) :actual) :result-type)
+                        :to-equal (type-of 42))
+                (expect (getf (rest record) :pass) :to-be t)))
+          (it "keeps command results when journal recording fails"
+              (let ((connection (make-cps-test-connection)))
+                (unwind-protect
+                    (with-mocked-functions
+                     (((symbol-function (quote cl-weave:record-journal-frame))
+                       (lambda (&rest arguments)
+                         (declare (ignore arguments))
+                         (error "synthetic journal failure"))))
+                     (expect (redis-kit:ping connection) :to-equal "PONG"))
+                  (redis-kit:close-connection connection)))))

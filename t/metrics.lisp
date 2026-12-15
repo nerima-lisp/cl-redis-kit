@@ -33,7 +33,7 @@
     (let* ((clock (cl-boundary-kit:make-fake-clock))
            (metrics (redis-kit:make-redis-metrics))
            (values
-             (let ((cl-concurrent-kit:*clock* clock))
+             (let ((cl-concurrent-kit:*clock* (lambda () (cl-boundary-kit:clock-monotonic clock))))
                (multiple-value-list
                 (redis-kit::%call-with-command-metrics
                  metrics

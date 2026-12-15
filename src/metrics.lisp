@@ -68,7 +68,7 @@ cardinality."
 (defun %call-with-command-metrics (metrics thunk)
   (multiple-value-bind (outcome elapsed)
       (cl-boundary-kit:call-with-elapsed
-       cl-concurrent-kit:*clock*
+       (cl-boundary-kit:make-clock :monotonic-fn cl-concurrent-kit:*clock*)
        (lambda ()
          (handler-case
              (list :success (multiple-value-list (funcall thunk)))

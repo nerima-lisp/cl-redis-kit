@@ -21,20 +21,20 @@
     };
 
     paredit-cli = {
-      url = "github:takeokunn/paredit-cli/v1.6.0";
+      url = "github:takeokunn/paredit-cli/v1.7.5";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     cl-codec-kit = {
-      url = "github:nerima-lisp/cl-codec-kit/v0.5.0";
+      url = "github:nerima-lisp/cl-codec-kit/v0.6.0";
       flake = false;
     };
     cl-concurrent-kit = {
-      url = "github:nerima-lisp/cl-concurrent-kit/v0.6.1";
+      url = "github:nerima-lisp/cl-concurrent-kit/v0.8.0";
       flake = false;
     };
     cl-date-kit = {
-      url = "github:nerima-lisp/cl-date-kit/v1.0.0";
+      url = "github:nerima-lisp/cl-date-kit/v1.2.0";
       flake = false;
     };
     cl-boundary-kit = {
@@ -42,20 +42,20 @@
       flake = false;
     };
     cl-host-kit = {
-      url = "github:nerima-lisp/cl-host-kit/v0.3.1";
+      url = "github:nerima-lisp/cl-host-kit/v0.4.0";
       flake = false;
     };
     cl-weave = {
-      url = "github:nerima-lisp/cl-weave/v1.3.0";
+      url = "github:nerima-lisp/cl-weave/v1.7.0";
       flake = false;
     };
 
     cl-observability-kit = {
-      url = "github:nerima-lisp/cl-observability-kit/v0.1.0";
+      url = "github:nerima-lisp/cl-observability-kit/v1.1.0";
       flake = false;
     };
     cl-resilience-kit = {
-      url = "github:nerima-lisp/cl-resilience-kit/v1.0.0";
+      url = "github:nerima-lisp/cl-resilience-kit/v2.0.0";
       flake = false;
     };
 

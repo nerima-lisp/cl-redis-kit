@@ -33,3 +33,25 @@
             redis-kit::invalid-test-only-command
             "INVALID"
             (key)))))
+(describe "command registration and macro expansion"
+          (it "registers a command specification in the active registry"
+              (let* ((spec (redis-kit:redis-command-specification (quote redis-kit:get)))
+                     (redis-kit::*redis-command-specifications* (make-hash-table)))
+                (expect (redis-kit::register-redis-command-specification spec) :to-be spec)
+                (expect (redis-kit:redis-command-specification (quote redis-kit:get)) :to-be spec)
+                (signals type-error (redis-kit::register-redis-command-specification nil))))
+          (it "expands public command and resource macros"
+              (expect (first (macroexpand-1 (quote (redis-kit:with-connection (c) c))))
+                      :to-be (quote redis-kit:call-with-connection))
+              (progn
+                (expect (first (macroexpand-1 (quote (redis-kit::with-pool (c pool) c))))
+                        :to-be (quote redis-kit:call-with-pool-connection))
+                (let ((expanded (macroexpand-1 (quote (redis-kit::with-pool (c pool :timeout 1) c)))))
+                  (expect (first expanded) :to-be (quote redis-kit:call-with-pool-connection))
+                  (expect (getf (cdddr expanded) :timeout) :to-be 1)))
+              (expect (first (macroexpand-1 (quote (redis-kit::with-command-metrics (m x) m))))
+                      :to-be (quote let))
+              (expect (first (macroexpand-1 (quote (redis-kit::%with-command-journal (c n) c))))
+                      :to-be (quote let))
+              (expect (first (macroexpand-1 (quote (redis-kit:define-redis-command redis-kit::test-only "TEST" (key) :arguments (list key)))))
+                      :to-be (quote progn))))

@@ -95,7 +95,7 @@ slot.  A connection is opened outside the pool lock after its slot is
     (%pool-closed-p pool)))
 
 (defun %pool-clock-seconds ()
-  (/ (cl-boundary-kit:clock-monotonic cl-concurrent-kit:*clock*)
+  (/ (funcall cl-concurrent-kit:*clock*)
      internal-time-units-per-second))
 
 (defun %pool-deadline (seconds)

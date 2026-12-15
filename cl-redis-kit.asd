@@ -10,7 +10,7 @@
   :source-control (:git "https://github.com/nerima-lisp/cl-redis-kit.git")
   :depends-on ((:version "cl-boundary-kit" "2.3.0")
                (:version "cl-codec-kit" "0.5.0")
-               (:version "cl-concurrent-kit" "0.6.1")
+               (:version "cl-concurrent-kit" "0.7.0")
                (:version "cl-date-kit" "1.0.0")
                (:version "cl-observability-kit" "0.1.0")
                (:version "cl-weave" "1.3.0")
